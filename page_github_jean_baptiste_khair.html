@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Page GitHub de Jean-Baptiste Khair, ingénieur pédagogique : pédagogies, andragogies, IA, VR, cognition, didactique et inclusion." />
+  <title>Jean-Baptiste Khair — Ingénierie pédagogique, IA & VR</title>
+  <style>
+    :root {
+      --ink: #171321;
+      --muted: #5d5870;
+      --bg: #fff9f2;
+      --card: #ffffff;
+      --primary: #6c5ce7;
+      --secondary: #00cec9;
+      --accent: #ff7675;
+      --sun: #fdcb6e;
+      --mint: #55efc4;
+      --violet: #a29bfe;
+      --ring: rgba(108, 92, 231, .25);
+      --shadow: 0 18px 50px rgba(23, 19, 33, .12);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(253,203,110,.45), transparent 28%),
+        radial-gradient(circle at 82% 14%, rgba(0,206,201,.25), transparent 25%),
+        radial-gradient(circle at 50% 85%, rgba(162,155,254,.28), transparent 30%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: #4b3fd7; font-weight: 700; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    a:hover { color: #e84393; }
+    a:focus, button:focus, input:focus, select:focus, textarea:focus {
+      outline: 4px solid var(--ring);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 10px;
+      padding: .8rem 1rem;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 10px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 249, 242, .82);
+      border-bottom: 1px solid rgba(23,19,33,.08);
+    }
+
+    nav {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem 1.2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .45rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--ink);
+      padding: .55rem .85rem;
+      border-radius: 999px;
+      font-size: .92rem;
+    }
+
+    .nav-links a:hover { background: #fff; box-shadow: 0 8px 24px rgba(23,19,33,.08); }
+
+    main, .wrap { max-width: 1180px; margin: auto; padding: 0 1.2rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      align-items: center;
+      gap: 2rem;
+      padding: 5rem 1.2rem 3rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .45rem .8rem;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(23,19,33,.08);
+      font-weight: 800;
+      color: #5b4bd8;
+    }
+
+    h1, h2, h3 { line-height: 1.06; margin: 0 0 1rem; letter-spacing: -.055em; }
+    h1 { font-size: clamp(2.7rem, 7vw, 6rem); }
+    h2 { font-size: clamp(2rem, 5vw, 4rem); }
+    h3 { font-size: 1.35rem; }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #6c5ce7, #e84393, #00b894);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: .9rem 1.15rem;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      box-shadow: 0 14px 30px rgba(23,19,33,.18);
+    }
+    .btn.alt { background: #fff; color: var(--ink); }
+    .btn.soft { background: #f1efff; color: #4b3fd7; box-shadow: none; }
+    .btn:hover { transform: translateY(-2px); }
+
+    .avatar-card {
+      position: relative;
+      min-height: 430px;
+      border-radius: 40px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.9), rgba(255,255,255,.56)),
+        repeating-linear-gradient(45deg, rgba(108,92,231,.12) 0 12px, rgba(0,206,201,.12) 12px 24px);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    .orbit {
+      position: absolute;
+      border: 2px dashed rgba(23,19,33,.18);
+      border-radius: 999px;
+      inset: 2rem;
+      animation: spin 18s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .bubble {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 86px;
+      height: 86px;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 16px 40px rgba(23,19,33,.14);
+      font-size: 2rem;
+    }
+    .b1 { top: 38px; left: 42px; transform: rotate(-8deg); }
+    .b2 { top: 58px; right: 34px; transform: rotate(10deg); }
+    .b3 { bottom: 48px; left: 50px; transform: rotate(7deg); }
+    .b4 { bottom: 62px; right: 54px; transform: rotate(-13deg); }
+
+    .center-badge {
+      position: absolute;
+      inset: 34% 12%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: 32px;
+      background: var(--ink);
+      color: white;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .center-badge strong { display: block; font-size: 1.7rem; line-height: 1.05; }
+
+    section { padding: 4rem 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .section-head p { margin: 0; max-width: 58ch; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+
+    .card {
+      grid-column: span 4;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(23,19,33,.08);
+      box-shadow: 0 14px 35px rgba(23,19,33,.08);
+      padding: 1.2rem;
+      overflow: hidden;
+    }
+    .card.wide { grid-column: span 8; }
+    .card.half { grid-column: span 6; }
+    .card.full { grid-column: 1 / -1; }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--sun), var(--accent));
+      margin-bottom: 1rem;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .tag {
+      border-radius: 999px;
+      padding: .35rem .65rem;
+      font-size: .85rem;
+      background: #f1efff;
+      color: #4b3fd7;
+      font-weight: 800;
+    }
+
+    .concept-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: .8rem;
+    }
+    .concept {
+      border: 2px solid rgba(23,19,33,.08);
+      border-radius: 22px;
+      padding: 1rem;
+      background: #fff;
+    }
+    .concept strong { display: block; font-size: 1.1rem; margin-bottom: .35rem; }
+
+    .game-zone {
+      background: linear-gradient(135deg, rgba(108,92,231,.12), rgba(0,206,201,.16));
+      border: 2px solid rgba(108,92,231,.14);
+    }
+
+    .cards-game {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: .7rem;
+      margin: 1rem 0;
+    }
+    .flip-card {
+      min-height: 118px;
+      padding: .9rem;
+      border-radius: 20px;
+      border: 0;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(23,19,33,.08);
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+    .flip-card.revealed { background: #171321; color: #fff; }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      margin: .45rem 0;
+      padding: .75rem .85rem;
+      border: 2px solid rgba(23,19,33,.08);
+      border-radius: 16px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 750;
+    }
+    .quiz-option.correct { border-color: #00b894; background: rgba(85,239,196,.22); }
+    .quiz-option.wrong { border-color: #d63031; background: rgba(255,118,117,.18); }
+
+    .meter {
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(23,19,33,.08);
+      overflow: hidden;
+      margin: .8rem 0;
+    }
+    .meter > span {
+      display: block;
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
+      transition: width .35s ease;
+    }
+
+    label { font-weight: 900; display: block; margin: .85rem 0 .25rem; }
+    input[type="range"], select, textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 2px solid rgba(23,19,33,.09);
+      padding: .7rem;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: .7rem;
+      padding: 0;
+      list-style: none;
+    }
+    .checklist li {
+      display: flex;
+      gap: .7rem;
+      align-items: start;
+      padding: .9rem;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(23,19,33,.08);
+    }
+
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: .8rem;
+    }
+    .resource {
+      display: block;
+      text-decoration: none;
+      border-radius: 22px;
+      padding: 1rem;
+      background: #fff;
+      border: 1px solid rgba(23,19,33,.09);
+      color: var(--ink);
+    }
+    .resource:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(23,19,33,.1); }
+    .resource small { display: block; color: var(--muted); font-weight: 700; margin-top: .35rem; }
+
+    footer {
+      padding: 3rem 1.2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .notice {
+      border-left: 8px solid var(--secondary);
+      background: rgba(255,255,255,.8);
+      border-radius: 20px;
+      padding: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+      .card, .card.wide, .card.half { grid-column: 1 / -1; }
+      .section-head { display: block; }
+      nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header aria-label="Navigation principale">
+    <nav>
+      <div class="brand" aria-label="Jean-Baptiste Khair">
+        <span class="logo" aria-hidden="true">JB</span>
+        <span>Jean-Baptiste Khair</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#pedagogies">Pédagogies</a></li>
+        <li><a href="#ia-vr">IA & VR</a></li>
+        <li><a href="#jeux">Jeux</a></li>
+        <li><a href="#inclusion">Inclusion</a></li>
+        <li><a href="#ressources">Ressources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div>
+        <span class="pill">🧠 Ingénierie pédagogique · IA · VR · Inclusion</span>
+        <h1 id="titre">Apprendre autrement, <span class="gradient-text">comprendre mieux</span>.</h1>
+        <p class="lead">Bienvenue sur l’espace GitHub de Jean-Baptiste Khair, ingénieur pédagogique. Ici, les nouvelles pédagogies et andragogies rencontrent les technologies émergentes : intelligence artificielle, réalité virtuelle, ludification, accessibilité et conception inclusive.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#jeux">🎲 Explorer les mini-jeux</a>
+          <a class="btn alt" href="#ressources">🔗 Voir les références</a>
+          <a class="btn soft" href="https://github.com/" target="_blank" rel="noopener noreferrer">💻 Mon GitHub</a>
+        </div>
+      </div>
+
+      <aside class="avatar-card" aria-label="Illustration interactive des thèmes de la page">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="bubble b1" title="IA">🤖</div>
+        <div class="bubble b2" title="VR">🥽</div>
+        <div class="bubble b3" title="Inclusion">♿</div>
+        <div class="bubble b4" title="Cognition">🧩</div>
+        <div class="center-badge">
+          <strong>Design learning</strong>
+          <span>curieux · critique · capacitant</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="pedagogies" aria-labelledby="pedagogies-title">
+      <div class="section-head">
+        <div>
+          <span class="pill">🌱 Nouvelles approches</span>
+          <h2 id="pedagogies-title">Pédagogies & andragogies à expérimenter</h2>
+        </div>
+        <p>Des formats actifs, hybrides et situés pour apprendre par l’expérience, la coopération, la métacognition et la création.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🛠️</div>
+          <h3>Apprentissage par projet</h3>
+          <p>Partir d’un défi authentique, produire un livrable, documenter les choix, puis itérer à partir de feedbacks.</p>
+          <div class="tags"><span class="tag">PBL</span><span class="tag">Portfolio</span><span class="tag">Feedback</span></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🔄</div>
+          <h3>Classe inversée augmentée</h3>
+          <p>Réserver le temps synchrone aux activités exigeantes : débat, résolution, simulation, tutorat pair-à-pair.</p>
+          <div class="tags"><span class="tag">Hybride</span><span class="tag">Microlearning</span><span class="tag">Autonomie</span></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🧭</div>
+          <h3>Andragogie capacitaire</h3>
+          <p>Pour les adultes : clarifier l’utilité, reconnaître l’expérience, favoriser le choix et relier immédiatement aux situations professionnelles.</p>
+          <div class="tags"><span class="tag">Expérience</span><span class="tag">Pertinence</span><span class="tag">Transfert</span></div>
+        </article>
+
+        <article class="card wide">
+          <h3>Carte des concepts essentiels</h3>
+          <div class="concept-map" aria-label="Carte de concepts pédagogiques">
+            <div class="concept"><strong>Charge cognitive</strong>Réduire l’inutile, séquencer, signaler les informations importantes.</div>
+            <div class="concept"><strong>Zone proximale</strong>Accompagner juste assez : étayage, indices, retrait progressif.</div>
+            <div class="concept"><strong>Évaluation formative</strong>Mesurer pour apprendre : feedback rapide, critères visibles, droit à l’essai.</div>
+            <div class="concept"><strong>Métacognition</strong>Apprendre à planifier, surveiller et réguler ses propres stratégies.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🧪</div>
+          <h3>Design expérimental</h3>
+          <p>Un module est une hypothèse : on prototype, on observe les usages, on améliore avec les apprenants.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ia-vr" aria-labelledby="ia-vr-title">
+      <div class="section-head">
+        <div>
+          <span class="pill">🚀 Technologies éducatives</span>
+          <h2 id="ia-vr-title">IA, VR et environnements immersifs</h2>
+        </div>
+        <p>L’enjeu n’est pas de remplacer l’humain, mais d’augmenter l’attention, la simulation, la personnalisation et la réflexivité.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card half">
+          <div class="icon">🤖</div>
+          <h3>IA générative comme partenaire pédagogique</h3>
+          <p>Créer des exemples, différencier les consignes, simuler un entretien, générer des feedbacks ou soutenir l’auto-évaluation — avec une posture critique sur les biais, la confidentialité et la vérification.</p>
+          <a href="https://www.unesco.org/en/articles/ai-and-education-guidance-policy-makers" target="_blank" rel="noopener noreferrer">Guide UNESCO : IA et éducation</a>
+        </article>
+
+        <article class="card half">
+          <div class="icon">🥽</div>
+          <h3>VR pour apprendre par immersion</h3>
+          <p>La réalité virtuelle peut soutenir l’entraînement à risque contrôlé : gestes professionnels, empathie situationnelle, exploration spatiale ou répétition de scénarios rares.</p>
+          <a href="https://www.frontiersin.org/journals/education" target="_blank" rel="noopener noreferrer">Explorer des recherches sur Frontiers in Education</a>
+        </article>
+
+        <article class="card full notice">
+          <h3>Principe de conception</h3>
+          <p><strong>Technologie utile = objectif clair + activité signifiante + feedback + accessibilité.</strong> Avant de choisir l’outil, formuler ce que l’apprenant doit comprendre, faire, transférer ou questionner.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="jeux" aria-labelledby="jeux-title">
+      <div class="section-head">
+        <div>
+          <span class="pill">🎮 Mini-lab cognitif</span>
+          <h2 id="jeux-title">Jeux pour approcher les concepts</h2>
+        </div>
+        <p>Des micro-interactions pour sentir les notions avant de les nommer : mémorisation, charge cognitive, feedback, didactique.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card game-zone half" aria-labelledby="memo-title">
+          <h3 id="memo-title">Jeu 1 — Cartes cognitives</h3>
+          <p>Clique sur une carte pour révéler le concept associé.</p>
+          <div class="cards-game" id="cardsGame"></div>
+          <button class="btn soft" type="button" onclick="resetCards()">Réinitialiser</button>
+        </article>
+
+        <article class="card game-zone half" aria-labelledby="quiz-title">
+          <h3 id="quiz-title">Jeu 2 — Quiz didactique express</h3>
+          <p id="quizQuestion"></p>
+          <div id="quizOptions"></div>
+          <p id="quizFeedback" role="status" aria-live="polite"></p>
+          <button class="btn soft" type="button" onclick="nextQuestion()">Question suivante</button>
+        </article>
+
+        <article class="card game-zone half" aria-labelledby="charge-title">
+          <h3 id="charge-title">Jeu 3 — Simulateur de charge cognitive</h3>
+          <p>Modifie les paramètres pour visualiser l’effort mental probable.</p>
+          <label for="complexite">Complexité de la tâche</label>
+          <input id="complexite" type="range" min="1" max="10" value="5" oninput="updateLoad()" />
+          <label for="guidage">Qualité du guidage</label>
+          <input id="guidage" type="range" min="1" max="10" value="7" oninput="updateLoad()" />
+          <label for="bruit">Bruit / distractions</label>
+          <input id="bruit" type="range" min="1" max="10" value="3" oninput="updateLoad()" />
+          <div class="meter" aria-label="Niveau de charge cognitive"><span id="loadBar"></span></div>
+          <p id="loadText" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="card game-zone half" aria-labelledby="scenario-title">
+          <h3 id="scenario-title">Jeu 4 — Générateur de scénario VR</h3>
+          <label for="objectif">Objectif pédagogique</label>
+          <select id="objectif">
+            <option>Geste professionnel</option>
+            <option>Prise de décision</option>
+            <option>Empathie et inclusion</option>
+            <option>Exploration scientifique</option>
+          </select>
+          <label for="feedback">Type de feedback</label>
+          <select id="feedback">
+            <option>Feedback immédiat</option>
+            <option>Debriefing réflexif</option>
+            <option>Feedback pair-à-pair</option>
+          </select>
+          <button class="btn soft" type="button" onclick="makeScenario()">Créer un scénario</button>
+          <p id="scenarioResult" role="status" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="inclusion" aria-labelledby="inclusion-title">
+      <div class="section-head">
+        <div>
+          <span class="pill">🌈 Accessibilité & inclusion</span>
+          <h2 id="inclusion-title">Inclure les situations de handicap psycho et/ou moteur</h2>
+        </div>
+        <p>Concevoir pour la diversité dès le départ : besoins moteurs, cognitifs, psychiques, sensoriels, attentionnels et sociaux.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card wide">
+          <h3>Checklist de conception inclusive</h3>
+          <ul class="checklist">
+            <li><input type="checkbox" /> <span>Navigation clavier complète, focus visible et ordre logique.</span></li>
+            <li><input type="checkbox" /> <span>Contrastes suffisants, typographie lisible, pas d’information portée uniquement par la couleur.</span></li>
+            <li><input type="checkbox" /> <span>Alternatives aux interactions fines : boutons larges, temps ajustable, commandes simples.</span></li>
+            <li><input type="checkbox" /> <span>Consignes explicites, étapes courtes, exemples concrets, langage clair.</span></li>
+            <li><input type="checkbox" /> <span>Prévisibilité : éviter les surprises sonores, animations désactivables, charge émotionnelle annoncée.</span></li>
+            <li><input type="checkbox" /> <span>Pour la VR : alternatives non immersives, prévention du cybersickness, position assise possible.</span></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon">🧩</div>
+          <h3>Handicaps psychiques</h3>
+          <p>Proposer des routines stables, limiter la surcharge, expliciter les attentes sociales, permettre les pauses et donner du contrôle à l’apprenant.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🦾</div>
+          <h3>Handicaps moteurs</h3>
+          <p>Penser compatibilité clavier, commande vocale, contacteurs, temps prolongé, zones de clic larges et alternatives aux gestes complexes.</p>
+        </article>
+
+        <article class="card full notice">
+          <h3>Repère éthique</h3>
+          <p>Une adaptation ne doit pas être un bonus tardif. Elle fait partie de la qualité pédagogique : plus un dispositif est flexible, plus il devient bénéfique pour tous.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ressources" aria-labelledby="ressources-title">
+      <div class="section-head">
+        <div>
+          <span class="pill">📚 Liens vérifiés</span>
+          <h2 id="ressources-title">Références et ressources cliquables</h2>
+        </div>
+        <p>Une base de départ pour documenter les choix de conception, d’accessibilité et d’intégration de l’IA.</p>
+      </div>
+
+      <div class="resources">
+        <a class="resource" href="https://www.unesco.org/en/articles/ai-and-education-guidance-policy-makers" target="_blank" rel="noopener noreferrer">
+          UNESCO — AI and education
+          <small>Guide pour les décideurs sur IA, opportunités et risques éducatifs.</small>
+        </a>
+        <a class="resource" href="https://www.unesco.org/en/digital-education/artificial-intelligence" target="_blank" rel="noopener noreferrer">
+          UNESCO — IA et éducation numérique
+          <small>Page thématique officielle sur l’intelligence artificielle en éducation.</small>
+        </a>
+        <a class="resource" href="https://udlguidelines.cast.org/" target="_blank" rel="noopener noreferrer">
+          CAST — Universal Design for Learning
+          <small>Lignes directrices UDL pour concevoir des apprentissages accessibles.</small>
+        </a>
+        <a class="resource" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">
+          W3C/WAI — WCAG overview
+          <small>Référence internationale pour l’accessibilité des contenus web.</small>
+        </a>
+        <a class="resource" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">
+          W3C — WCAG 2.2
+          <small>Spécification technique complète des critères WCAG 2.2.</small>
+        </a>
+        <a class="resource" href="https://www.oecd.org/en/publications/ai-and-the-future-of-skills-volume-1_5ee71f34-en.html" target="_blank" rel="noopener noreferrer">
+          OCDE — AI and the Future of Skills
+          <small>Analyse des capacités de l’IA et de leurs effets sur compétences et travail.</small>
+        </a>
+        <a class="resource" href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
+          OCDE — Digital Education Outlook 2026
+          <small>Panorama récent des usages de l’IA générative en éducation.</small>
+        </a>
+        <a class="resource" href="https://developer.mozilla.org/fr/docs/Learn/Accessibility" target="_blank" rel="noopener noreferrer">
+          MDN — Accessibilité web
+          <small>Ressources pratiques pour concevoir et tester des interfaces accessibles.</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Jean-Baptiste Khair — Page GitHub pédagogique, inclusive et expérimentale.</p>
+    <p>Fait avec HTML, CSS, JavaScript vanilla et une bonne dose de curiosité critique.</p>
+  </footer>
+
+  <script>
+    const cards = [
+      { front: "🧠 Mémoire de travail", back: "Capacité limitée : alléger, regrouper, signaler." },
+      { front: "🎯 Objectif", back: "Un verbe observable + un contexte + un critère." },
+      { front: "🔁 Feedback", back: "Utile quand il est spécifique, rapide et actionnable." },
+      { front: "🪜 Étayage", back: "Aider au début, puis retirer l’aide progressivement." },
+      { front: "🌉 Transfert", back: "Réutiliser un apprentissage dans une situation nouvelle." },
+      { front: "🧭 Métacognition", back: "Planifier, surveiller, ajuster sa façon d’apprendre." }
+    ];
+
+    const quiz = [
+      {
+        q: "Quel choix réduit le mieux la charge cognitive inutile ?",
+        options: ["Ajouter trois animations", "Découper la tâche en étapes", "Changer tous les codes couleur"],
+        answer: 1,
+        explain: "Découper, signaler et séquencer aide l’apprenant à concentrer ses ressources sur l’essentiel."
+      },
+      {
+        q: "Dans une approche andragogique, quel levier est central ?",
+        options: ["L’expérience de l’adulte", "La surprise permanente", "L’évaluation uniquement finale"],
+        answer: 0,
+        explain: "Les adultes apprennent mieux quand l’activité fait sens et valorise leur expérience."
+      },
+      {
+        q: "En VR pédagogique, que faut-il prévoir ?",
+        options: ["Une alternative non immersive", "Une immersion obligatoire", "Aucun debriefing"],
+        answer: 0,
+        explain: "L’alternative non immersive soutient l’accessibilité et limite l’exclusion liée au matériel ou au confort."
+      }
+    ];
+
+    let currentQuestion = 0;
+
+    function renderCards() {
+      const zone = document.getElementById("cardsGame");
+      zone.innerHTML = "";
+      cards.forEach((card) => {
+        const button = document.createElement("button");
+        button.className = "flip-card";
+        button.type = "button";
+        button.textContent = card.front;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          const revealed = button.classList.toggle("revealed");
+          button.textContent = revealed ? card.back : card.front;
+          button.setAttribute("aria-pressed", String(revealed));
+        });
+        zone.appendChild(button);
+      });
+    }
+
+    function resetCards() { renderCards(); }
+
+    function renderQuestion() {
+      const item = quiz[currentQuestion];
+      document.getElementById("quizQuestion").textContent = item.q;
+      document.getElementById("quizFeedback").textContent = "";
+      const options = document.getElementById("quizOptions");
+      options.innerHTML = "";
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.type = "button";
+        button.textContent = option;
+        button.onclick = () => checkAnswer(button, index);
+        options.appendChild(button);
+      });
+    }
+
+    function checkAnswer(button, index) {
+      const item = quiz[currentQuestion];
+      const buttons = document.querySelectorAll(".quiz-option");
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add("correct");
+      });
+      if (index !== item.answer) button.classList.add("wrong");
+      document.getElementById("quizFeedback").textContent = item.explain;
+    }
+
+    function nextQuestion() {
+      currentQuestion = (currentQuestion + 1) % quiz.length;
+      renderQuestion();
+    }
+
+    function updateLoad() {
+      const complexite = Number(document.getElementById("complexite").value);
+      const guidage = Number(document.getElementById("guidage").value);
+      const bruit = Number(document.getElementById("bruit").value);
+      const score = Math.min(100, Math.max(5, (complexite * 8) + (bruit * 6) - (guidage * 4) + 30));
+      document.getElementById("loadBar").style.width = score + "%";
+      let message = "Charge équilibrée : l’effort peut soutenir l’apprentissage.";
+      if (score > 72) message = "Charge élevée : simplifier, guider, segmenter ou réduire les distractions.";
+      if (score < 35) message = "Charge faible : ajouter un défi, un problème authentique ou un choix à faire.";
+      document.getElementById("loadText").textContent = message;
+    }
+
+    function makeScenario() {
+      const objectif = document.getElementById("objectif").value;
+      const feedback = document.getElementById("feedback").value;
+      const starts = [
+        "Dans un atelier virtuel sécurisé",
+        "Dans un campus futuriste",
+        "Dans une situation professionnelle simulée",
+        "Dans une salle immersive collaborative"
+      ];
+      const randomStart = starts[Math.floor(Math.random() * starts.length)];
+      document.getElementById("scenarioResult").textContent = `${randomStart}, l’apprenant travaille un objectif de type « ${objectif} ». Le scénario inclut une mission courte, un indice optionnel, puis un ${feedback.toLowerCase()} pour transformer l’expérience en apprentissage transférable.`;
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCards();
+    renderQuestion();
+    updateLoad();
+  </script>
+</body>
+</html>
